@@ -1,5 +1,7 @@
 # PC Parts Price Tracker
 
+[![GitHub](https://img.shields.io/badge/GitHub-onajuanpablo--beep%2Fsearchengine-181717?logo=github)](https://github.com/onajuanpablo-beep/searchengine)
+
 Scrapes US retailer prices for a configured set of PC components once a day and
 emails a report to a recipient. No paid APIs — prices are pulled directly from
 product pages via structured data (JSON-LD), Open Graph meta tags, and
