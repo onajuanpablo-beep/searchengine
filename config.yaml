@@ -1,0 +1,68 @@
+# Daily price tracker configuration.
+#
+# `sources` are real US retailer PRODUCT-PAGE URLs (one specific listing each).
+# The scraper loads each page and extracts the current price via JSON-LD
+# structured data, Open Graph meta tags, then site-specific selectors.
+#
+# For "or equivalent" items, add multiple sources/SKUs; the lowest in-stock
+# price wins. Set `target_price` to a number to get a drop alert when the lowest
+# price reaches or falls below it (null = no alert).
+#
+# NOTE: the Crucial RAM is the SO-DIMM (laptop) kit because the Minisforum MS-A2
+# uses SO-DIMM DDR5, not desktop UDIMM. Swap the SKU if your board differs.
+
+settings:
+  currency: USD
+  request_timeout: 20
+  request_delay: 2.5          # seconds to wait between requests (be polite)
+  user_agent: >-
+    Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36
+    (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36
+
+products:
+  - key: ms-a2
+    name: "Minisforum MS-A2 (Ryzen 9 9955HX, barebone)"
+    quantity: 1
+    target_price: null
+    # Tracking the 9955HX barebone (no RAM/SSD) specifically. Dropped the
+    # Minisforum store page (defaults to the cheaper 7745HX variant) and
+    # Micro Center (sold bundled with RAM+SSD) — they aren't this config.
+    sources:
+      - store: "Amazon"
+        url: "https://www.amazon.com/MINISFORUM-AMD-Ryzen-9955HX-Barebone/dp/B0F8JG2SHN"
+      - store: "Newegg"
+        url: "https://www.newegg.com/minisforum-barebone-systems-mini-pc-amd-ryzen-9-9955hx/p/2SW-002G-000U9"
+
+  - key: crucial-96gb-ddr5-sodimm
+    name: "Crucial 96GB (2x48GB) DDR5-5600 SO-DIMM (CT2K48G56C46S5)"
+    quantity: 1
+    target_price: null
+    sources:
+      - store: "Crucial"
+        url: "https://www.crucial.com/memory/ddr5/ct2k48g56c46s5"
+      - store: "Newegg"
+        url: "https://www.newegg.com/crucial-ddr5-classic-96gb-ddr5-5600-cas-latency-cl46-laptop-memory/p/N82E16820156362"
+      - store: "Amazon"
+        url: "https://www.amazon.com/Crucial-2x48GB-5600MT-5200MT-CT2K48G56C46S5/dp/B0C79K5VGZ"
+
+  - key: samsung-990-pro-1tb
+    name: "Samsung 990 Pro 1TB NVMe (MZ-V9P1T0B/AM)"
+    quantity: 1
+    target_price: null
+    sources:
+      - store: "Newegg"
+        url: "https://www.newegg.com/samsung-1tb-990-pro-nvme-2-0/p/N82E16820147860"
+      - store: "Amazon"
+        url: "https://www.amazon.com/SAMSUNG-Internal-Expansion-MZ-V9P1T0B-AM/dp/B0BHJF2VRN"
+
+  - key: wd-black-sn7100-2tb
+    name: "WD Black SN7100 2TB NVMe (WDS200T4X0E)"
+    quantity: 2                 # you want two of these; report shows unit + total
+    target_price: 250           # per-unit; alert when one drops to <= $250
+    sources:
+      - store: "Newegg"
+        url: "https://www.newegg.com/western-digital-2tb-sn7100-nvme/p/N82E16820250275"
+      - store: "Best Buy"
+        url: "https://www.bestbuy.com/product/wd-black-sn7100-2tb-internal-ssd-gen-4-x4-nvme/JXJ62CRKFL"
+      - store: "Amazon"
+        url: "https://www.amazon.com/WD_BLACK-SN7100-Internal-Gaming-Solid/dp/B0DN6ZQ3PD"
