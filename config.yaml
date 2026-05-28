@@ -66,3 +66,13 @@ products:
         url: "https://www.bestbuy.com/product/wd-black-sn7100-2tb-internal-ssd-gen-4-x4-nvme/JXJ62CRKFL"
       - store: "Amazon"
         url: "https://www.amazon.com/WD_BLACK-SN7100-Internal-Gaming-Solid/dp/B0DN6ZQ3PD"
+
+  - key: rtx-a4000-16gb
+    name: "NVIDIA RTX A4000 16GB single-slot (industrial pkg, 900-5G190-2200-000)"
+    quantity: 1
+    target_price: 1099         # alert when it drops to <= $1099
+    sources:
+      - store: "Newegg"
+        url: "https://www.newegg.com/p/1FT-0004-007K5"
+      - store: "Amazon"
+        url: "https://www.amazon.com/PNY-NVIDIA-A4000-Graphic-Card/dp/B09G21MBW2"
